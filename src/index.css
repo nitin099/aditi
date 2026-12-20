@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #0B2545;
+  --color-navy-700: #13315C;
+  --color-teal: #0D9488;
+  --color-teal-dark: #008080;
+  --color-teal-50: #F0FDFA;
+  --color-gold: #D49B35;
+  --color-soft: #F8FAFC;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@layer base {
+  body { @apply bg-white text-slate-600 antialiased; }
+  h1, h2, h3, h4 { @apply text-navy; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-teal px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-lg shadow-teal/20 transition hover:bg-teal-dark hover:shadow-teal/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-navy px-6 py-[10px] text-sm font-semibold tracking-wide text-navy transition hover:bg-navy hover:text-white;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-teal-50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-teal;
+  }
+  .section-title { @apply text-3xl font-extrabold tracking-tight sm:text-4xl; }
+  .gold-rule { @apply mx-auto mt-4 h-1 w-16 rounded-full bg-gold; }
+  .field { @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-navy outline-none transition placeholder:text-slate-400 focus:border-teal focus:ring-4 focus:ring-teal/10; }
+}
+
+@keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.animate-fade-up { animation: fade-up .6s ease-out both; }
+@keyframes pop { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.animate-pop { animation: pop .2s ease-out both; }
